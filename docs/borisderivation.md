@@ -81,3 +81,4 @@ $$
     \mathbf{u}^{+} = \mathbf{u}^{-} + \mathbf{u}' \times \mathbf{s}
 \end{aligned}
 $$
+

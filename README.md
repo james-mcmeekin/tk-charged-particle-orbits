@@ -201,14 +201,22 @@ $$
 \end{aligned}
 $$
 
-In order to visualize the drift, the program does not use the $\mathbf{u}$ output from borisstep, since $\mathbf{u}$ is the particles instantaneous velocity, and we want to average over a number of gyroperiods. However, the boris algorithm rotates by $2\arctan(\omega_{c}\Delta t / 2)$ per steps, so a full gyroperiod is not an integer number of steps, and as a result over multiple periods, the simulation will stop a bit before a full cycle, and that leftover gyration term doesn't cancel which will be picked up when calculating $\mathbf{v}_{d}$, leading it to be less accurate (If you look at the plot of the `ExBDrift.py`, you will see that the period is not complete).
+Which with the default parameters in this program leads to a theoretical drift $\mathbf{v}_{d}=-2000 \hat{y}$ m/s. In this program, I simulated a drift of -2000.0011 m/s, which has a relative error of $5.3 \times 10^{-7}$.  
 
-Therefore, instead I derived $\mathbf{v}_{d}$ by a least squares regression using the boris numerical frequecy $\omega_{num}=2\arctan(\omega_{c}\Delta t / 2)/\Delta t$. Using the analytic frequency, $\omega_c$, changed the result by approximately 0.2%. Because the particles orbit is in nature circular, I chose the simulated regression fit to be:
+In order to visualize the drift, the program does not use the $\mathbf{u}$ output from borisstep, since $\mathbf{u}$ is the particles instantaneous velocity, and we want to average over a number of gyroperiods. However, the boris algorithm rotates by $2\arctan(\omega_{c}\Delta t / 2)$ per steps, so a full gyroperiod is not an integer number of steps, and as a result over multiple periods, the simulation will stop a bit before a full cycle, and that leftover gyration term doesn't cancel which will be picked up when calculating $\mathbf{v}_{d}$, leading it to be less accurate (If you look at the plot of the `ExBDrift.py`, you will see that the period is not complete). Averaging out $\mathbf{u}$ in this instance led to a simulated drift of -3318 m/s, which has a relative error of ~0.65.
+
+Therefore, instead I extracted $\mathbf{v}_{d}$ by a least squares regression using the boris numerical frequency $\omega_{num}=2\arctan(\omega_{c}\Delta t / 2)/\Delta t$. Using the analytic frequency, $\omega_c$, changed the result by approximately 0.2%. Because the particles orbit is in nature circular, I chose the simulated regression fit to be for each $j \in {x,y,z}$:
 
 $$
 \begin{aligned}
-    \mathbf{x}(t) = \mathbf{x}_0 + \mathbf{v}_d(t) + A\cos(\omega_{num}t) + B\sin(\omega_{num}t)
+    \mathbf{x}_{j}(t) = \mathbf{x}_0 + \mathbf{v}_{d}t + C_{2j}{3}\cos(\omega_{num}t) + B\sin(\omega_{num}t)
 \end{aligned}
 $$
 
-With this format, $\mathbf{x}_0$ becomes the guiding center (labeled `gc0` in the program), which allows for the electron drift to be easily visualized.
+Which led to the matrix for the least squares regression to be in the dimension of $(n_{steps}+1) \times 4$:
+
+$$
+ \mathbf{A}_i= [1, t_i, \cos(\omega_{num}t), \sin(\omega_{num}]
+$$
+
+With this format, $\mathbf{x}_0$ becomes the guiding center at $t=0$ (labeled `gc0` in the program), which allows for the electron drift to be easily visualized.
