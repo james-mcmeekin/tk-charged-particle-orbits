@@ -37,7 +37,7 @@ t = dt * np.arange(nsteps + 1)
 v_drift_theory = np.cross(E, B) / np.dot(B, B)
 
 # measured: fit pos(t) = x0 + v_d*t + gyration. Boris rotates by 2*arctan(omega_c*dt/2) per step,
-# so the gyration uses this numerical frequency (a plain endpoint difference (e.g u from boris_step) would leak phase error into the drift)
+# so the gyration uses this numerical frequency, since averaging u, or a difference in endpoint positions will leak phase error into the drift.
 omega_num = 2 * np.arctan(omega_c * dt / 2) / dt
 A = np.column_stack([np.ones_like(t), t, np.cos(omega_num * t), np.sin(omega_num * t)])
 coef, *_ = np.linalg.lstsq(A, traj, rcond=None)    # one column per x,y,z
