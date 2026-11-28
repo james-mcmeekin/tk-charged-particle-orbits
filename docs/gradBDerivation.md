@@ -38,7 +38,7 @@ With $\rho = \frac{mv_{\perp}}{qB_0}$, we get $\langle F_{y} \rangle = -\frac{mv
 
 $$
 \begin{aligned}
-    \mathbf_{v}_{\nabla \mathbf{B}} &=\frac{\left(-\frac{mv_{\perp}^2}{2L}\hat{y}\right) \times B_{0} \hat{z}}{qB_0^2} \\
+    \mathbf{v}_{\nabla \mathbf{B}} &=\frac{\left(-\frac{mv_{\perp}^2}{2L}\hat{y}\right) \times B_{0} \hat{z}}{qB_0^2} \\
     &= -\frac{mv_{\perp}^2}{2qB_0L}\hat{x}
 \end{aligned}
 $$

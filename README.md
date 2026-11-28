@@ -216,7 +216,7 @@ $$
 Which led to the matrix for the least squares regression to be in the dimension of $(n_{steps}+1) \times 4$:
 
 $$
- \mathbf{A}_i= [1, t_i, \cos(\omega_{num}t), \sin(\omega_{num}]
+ \mathbf{A}_i= [1, t_i, \cos(\omega_{num}t), \sin(\omega_{num}t)]
 $$
 
 With this format, $\mathbf{x}_0$ becomes the guiding center at $t=0$ (labeled `gc0` in the program), which allows for the electron drift to be easily visualized.
@@ -225,4 +225,4 @@ $\nabla \mathbf{B}$ Drift
 
 $\nabla \mathbf{B}$ Drift is a different type of drift seen from the boris step function, and it comes from the gyroradius being larger in areas where $\mathbf{B}$ is weaker, so having a non-uniform field can lead to the orbits not closing, and the particle drifts sideways. Also, unlike $\mathbf{E} \times \mathbf{B}$ drift, this form of drift does depend on charge, so in a plasma, the ions and electrons will drift in opposite directions, leading to a current.
 
-The default parameters for `gradBDrift.py` is $\mathbf{B}_{z}=B_0\left(1+\frac{y}{L}\right)$, $B_0=5$ T, $L = 100\rho$, where $\rho$ is the theoretical gyroradius. The particle is launched at $(0,\rho,0)$, with $\mathbf{v}_0=v_{\perp}\hat{x}$, which places the initial guiding center at the origin, where $\mathbf{B}_{z}=B_0$.
+The default parameters for `gradBDrift.py` is $\mathbf{B}_{z}=B_0\left(1+\frac{y}{L}\right)$ , $B_0=5$ T, $L = 100\rho$ , where $\rho$ is the theoretical gyroradius. The particle is launched at $(0,\rho,0)$ , with $\mathbf{v}_0=v_{\perp}\hat{x}$ , which places the initial guiding center at the origin, where $\mathbf{B}_{z}=B_0$ . Our predicted drift velocity due to this field is -5000 m/s in the x-direction.
