@@ -1,11 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from constants import q, m, c
 
 
-#consts (SI)
-q = 1.602176634e-19      #proton charge, C
-m = 1.67262192e-27       #proton mass, kg
-c = 2.99792458e8         #speed of light, m/s
 
 def boris_step(x, u, E, B,dt):  
     h = q * dt / (2 * m)                                  # half electric kick

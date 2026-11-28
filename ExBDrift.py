@@ -1,10 +1,8 @@
 import numpy as np  
 import matplotlib.pyplot as plt
 from borisstep import boris_step, init_half_back
+from constants import q, m, c
 
-#consts (SI)
-q = 1.602176634e-19      #proton charge, C
-m = 1.67262192e-27     #proton mass, kg
 
 #ics:
 B = np.array([0,0,5], dtype=float)     #Magnetic Field (T)

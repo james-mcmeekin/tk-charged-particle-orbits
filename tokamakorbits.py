@@ -1,11 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from borisstep import boris_step, init_half_back
+from constants import q, m, c
 
-#consts (SI)
-q = 1.602176634e-19      #proton charge, C
-m = 1.67262192e-27       #proton mass, kg
-c = 2.99792458e8         #speed of light, m/s
 
 #tokamak parameters
 B0 = 5.0                        # magnetic field strength at the center of the tokamak, T, scalar

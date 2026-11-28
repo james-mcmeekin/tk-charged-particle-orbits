@@ -1,10 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from borisstep import boris_step, init_half_back
+from constants import q, m, c
 
-#consts (SI)
-q = 1.602176634e-19      #proton charge, C
-m = 1.67262192e-27       #proton mass, kg
 
 
 #ics:
@@ -18,9 +16,9 @@ def B_field(pos, B, L):
 v_perp = 1e6
 
 
-omega_c = np.linalg.norm(B0) * q / m
+omega_c = np.linalg.norm(B0) * abs(q) / m
 T = 2 * np.pi / omega_c
-rho = m * v_perp / (q * np.linalg.norm(B0))
+rho = m * v_perp / (abs(q) * np.linalg.norm(B0))
 L = 100 * rho                               # gradient scale length
 
 steps_per_period = 50
@@ -30,7 +28,7 @@ dt = T / steps_per_period
 nsteps = steps_per_period * n_periods
 
 # position and velocity such that the particles guiding center is at origin
-x = np.array([0.0, rho, 0.0], dtype=float)       # initial position
+x = np.array([0.0, np.sign(q)*rho, 0.0])       # initial position
 v0 = np.array([v_perp, 0.0, 0.0], dtype=float)   # initial velocity v(0)
 u = init_half_back(x, v0, E, B_field(x, B0, L), dt)   # u(-dt/2), using the field at x(0)
 
@@ -47,6 +45,7 @@ slope = np.polyfit(t_avg, x_avg, 1)[0]
 
 v_pred = -m * v_perp**2 / (2 * q * B0[2] * L)
 print(f"simulated drift: {slope:.1f} m/s, predicted: {v_pred:.1f} m/s")
+print(f"relative error: {(slope - v_pred) / v_pred:.1f}")
 
 # energy check: B does no work, so |u| (and KE) should be conserved
 KE = np.sum(u_traj**2, axis=1)
